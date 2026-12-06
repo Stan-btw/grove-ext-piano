@@ -1,0 +1,45 @@
+{
+  "schema_version": 2,
+  "id": "piano",
+  "name": "Piano",
+  "description": "Play a low-latency keyboard piano directly with your Mac keys (A–; + W E T Y U O P)",
+  "version": "1.0.0",
+  "sdk_version": "^1.0.0",
+  "author": { "name": "Stan", "url": "https://github.com/Stan-btw" },
+  "repository": "https://github.com/Stan-btw/grove-ext-piano",
+  "category": "media",
+  "icon": { "lucide": "Music", "sfSymbol": "pianokeys", "emoji": "🎹" },
+  "runtime": "host-esm",
+  "entry": "dist/entry.js",
+  "keywords": ["piano", "keyboard", "music", "keys", "play", "synth"],
+  "capabilities": ["spawn_windows", "dashboard_tab"],
+  "dashboard": {
+    "section": "media",
+    "label": "Piano",
+    "order": 30,
+    "embedded": true,
+    "popoutWindowId": "piano"
+  },
+  "launcher": {
+    "commands": [
+      {
+        "id": "open-piano",
+        "title": "Piano",
+        "subtitle": "Play a keyboard piano · A–; + W E T Y U O P",
+        "keywords": ["piano", "keyboard", "music", "keys", "play"],
+        "icon": { "emoji": "🎹" },
+        "action": { "type": "open_window", "windowId": "piano" }
+      }
+    ]
+  },
+  "windows": [
+    {
+      "id": "piano",
+      "label": "Piano",
+      "width": 680,
+      "height": 340,
+      "singleInstance": true
+    }
+  ],
+  "backend": { "type": "none" }
+}
